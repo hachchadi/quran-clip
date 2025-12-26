@@ -2,7 +2,30 @@
     isProcessing: false, 
     progress: 0, 
     statusText: 'جاري البدء...',
-    videoId: null
+    videoId: null,
+    player: null,
+    isPlaying: false,
+    playVideo(url) {
+        this.isPlaying = true;
+        this.$nextTick(() => {
+            if (!this.player) {
+                this.player = new Plyr(this.$refs.videoPlayer, {
+                    settings: ['quality', 'speed'],
+                    invertTime: false,
+                    hideControls: false
+                });
+            }
+            this.player.source = {
+                type: 'video',
+                sources: [{ src: url, type: 'video/mp4' }]
+            };
+            this.player.play();
+        });
+    },
+    closePlayer() {
+        if (this.player) this.player.pause();
+        this.isPlaying = false;
+    }
 }" 
 x-on:start-encoding.window="
     isProcessing = true;
@@ -385,11 +408,11 @@ class="space-y-10 py-8 animate-fade-in">
                     <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 backdrop-blur-[4px]">
                         @if($video->status === \App\Enums\VideoStatus::COMPLETED)
                         <div class="flex flex-col items-center gap-4">
-                            <a href="{{ Storage::url($video->path) }}" target="_blank" class="w-16 h-16 bg-white text-brand-600 rounded-full flex items-center justify-center shadow-2xl transition-all scale-75 group-hover:scale-100 hover:bg-brand-50">
+                            <button @click="playVideo('{{ Storage::url($video->path) }}')" class="w-16 h-16 bg-white text-brand-600 rounded-full flex items-center justify-center shadow-2xl transition-all scale-75 group-hover:scale-100 hover:bg-brand-50">
                                 <svg class="w-8 h-8 fill-current translate-x-1" viewBox="0 0 20 20">
                                     <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"></path>
                                 </svg>
-                            </a>
+                            </button>
                         </div>
                         @endif
                     </div>
@@ -492,6 +515,26 @@ class="space-y-10 py-8 animate-fade-in">
                 <button @click="open = false" class="mt-6 w-full py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl font-bold transition-all">
                     موافق، تم
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Playback Modal -->
+    <div x-show="isPlaying" 
+         class="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/95 backdrop-blur-xl"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         x-cloak>
+        <div class="relative w-full max-w-5xl bg-black rounded-[2.5rem] overflow-hidden shadow-2xl" @click.away="closePlayer()">
+            <button @click="closePlayer()" class="absolute top-6 left-6 z-20 w-12 h-12 bg-white/10 hover:bg-white/20 text-white rounded-full flex items-center justify-center transition-all backdrop-blur-md">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div class="aspect-video bg-black">
+                <video x-ref="videoPlayer" playsinline controls></video>
             </div>
         </div>
     </div>
