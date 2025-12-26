@@ -12,7 +12,7 @@ class Index extends Component
 
     public function deleteVideo(\App\Models\Video $video)
     {
-        if ($video->user_id !== auth()->id()) {
+        if ($video->user_id != auth()->id()) {
             $this->dispatch('status-update', ['type' => 'error', 'message' => 'غير مصرح لك بحذف هذا الفيديو.']);
             return;
         }
