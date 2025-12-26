@@ -552,14 +552,15 @@ class="space-y-10 py-8 animate-fade-in">
          x-transition:leave="transition ease-in duration-200"
          x-transition:leave-start="opacity-100 scale-100"
          x-transition:leave-end="opacity-0 scale-95"
-         x-cloak>
-        <div x-ref="modalContainer" class="relative w-full h-auto bg-black rounded-2xl lg:rounded-[3rem] shadow-[0_0_100px_rgba(0,0,0,0.5)] border border-white/10 overflow-hidden" @click.away="closePlayer()">
+         x-cloak
+         style="margin-top: 0;">
+        <div class="relative w-fit h-fit max-w-[95vw] max-h-[90vh] bg-black rounded-2xl lg:rounded-[3rem] shadow-[0_0_100px_rgba(0,0,0,0.5)] border border-white/10 overflow-hidden" @click.away="closePlayer()">
             <!-- Close Button -->
             <button @click="closePlayer()" class="absolute top-4 right-4 z-[120] w-10 h-10 lg:w-12 lg:h-12 bg-black/40 hover:bg-white/20 text-white rounded-full flex items-center justify-center transition-all backdrop-blur-md border border-white/10 group">
                 <svg class="w-5 h-5 lg:w-6 lg:h-6 group-hover:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
 
-            <div class="bg-black">
+            <div class="flex items-center justify-center bg-black overflow-hidden">
                 <video x-ref="videoPlayer" playsinline controls class="w-full h-auto block mx-auto shadow-2xl"></video>
             </div>
         </div>
