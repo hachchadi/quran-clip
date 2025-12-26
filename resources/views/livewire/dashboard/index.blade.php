@@ -521,7 +521,7 @@ class="space-y-10 py-8 animate-fade-in">
 
     <!-- Video Playback Modal -->
     <div x-show="isPlaying" 
-         class="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/95 backdrop-blur-xl"
+         class="fixed inset-0 z-[110] flex items-center justify-center p-4 lg:p-12 bg-slate-950/98 backdrop-blur-3xl"
          x-transition:enter="transition ease-out duration-300"
          x-transition:enter-start="opacity-0"
          x-transition:enter-end="opacity-100"
@@ -529,12 +529,19 @@ class="space-y-10 py-8 animate-fade-in">
          x-transition:leave-start="opacity-100"
          x-transition:leave-end="opacity-0"
          x-cloak>
-        <div class="relative w-full max-w-5xl bg-black rounded-[2.5rem] overflow-hidden shadow-2xl" @click.away="closePlayer()">
-            <button @click="closePlayer()" class="absolute top-6 left-6 z-20 w-12 h-12 bg-white/10 hover:bg-white/20 text-white rounded-full flex items-center justify-center transition-all backdrop-blur-md">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        <div class="relative max-w-full max-h-full bg-black rounded-3xl lg:rounded-[3rem] overflow-hidden shadow-2xl flex items-center justify-center border border-white/10" @click.away="closePlayer()">
+            <!-- Close Button -->
+            <button @click="closePlayer()" class="absolute top-4 right-4 lg:top-8 lg:right-8 z-30 w-10 h-10 lg:w-14 lg:h-14 bg-white/10 hover:bg-white/20 text-white rounded-full flex items-center justify-center transition-all backdrop-blur-md border border-white/10 shadow-2xl group">
+                <svg class="w-5 h-5 lg:w-7 lg:h-7 group-hover:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
-            <div class="aspect-video bg-black">
-                <video x-ref="videoPlayer" playsinline controls></video>
+
+            <div class="w-full h-full flex items-center justify-center bg-slate-900/40">
+                <!-- Video Container - Limits width based on high 90vh scale -->
+                <div class="h-full flex items-center justify-center" style="max-height: 85vh; width: auto;">
+                    <div x-ref="videoPlayer" class="plyr__video-embed">
+                        <video playsinline controls class="max-h-[85vh] w-auto h-auto mx-auto"></video>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
