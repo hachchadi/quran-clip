@@ -5,9 +5,10 @@ namespace App\Livewire\Dashboard;
 use App\Models\Background;
 use App\Models\Surah;
 use App\Models\Video;
-use Livewire\Component;
 use App\Models\Reciter;
+use Livewire\Component;
 use Livewire\WithPagination;
+use Illuminate\Support\Facades\Storage;
 
 use Livewire\WithFileUploads;
 
@@ -223,8 +224,8 @@ class Index extends Component
 
         try {
             // Delete file if exists
-            if ($video->path && \Illuminate\Support\Facades\Storage::disk('public')->exists($video->path)) {
-                \Illuminate\Support\Facades\Storage::disk('public')->delete($video->path);
+            if (!empty($video->path) && Storage::disk('public')->exists($video->path)) {
+                Storage::disk('public')->delete($video->path);
             }
 
             // Delete record

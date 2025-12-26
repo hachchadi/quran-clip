@@ -4,6 +4,7 @@ namespace App\Livewire\Library;
 
 use Livewire\Component;
 use Livewire\WithPagination;
+use Illuminate\Support\Facades\Storage;
 
 class Index extends Component
 {
@@ -17,8 +18,8 @@ class Index extends Component
         }
 
         try {
-            if ($video->path && \Illuminate\Support\Facades\Storage::disk('public')->exists($video->path)) {
-                \Illuminate\Support\Facades\Storage::disk('public')->delete($video->path);
+            if (!empty($video->path) && Storage::disk('public')->exists($video->path)) {
+                Storage::disk('public')->delete($video->path);
             }
 
             $video->delete();
