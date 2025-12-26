@@ -188,12 +188,11 @@ class QuranVideoProcessor {
                 
                 const nextLabel = `v_out_${i}`;
                 const inputLabel = (overlayIndex === 0) ? `[${currentBgLabel}]` : `[${lastLabel}]`; 
-                const imageLabel = `[${inputCounter}:v]`;
-                
                 const fadeIn = `fade=t=in:st=${seg.start}:d=0.5:alpha=1`;
                 const fadeOut = `fade=t=out:st=${seg.end - 0.5}:d=0.5:alpha=1`;
 
-                filterStringParts.push(`${imageLabel}${fadeIn},${fadeOut}[txt${i}]`);
+                // Looping the single-frame image so it's available at any timestamp during the video
+                filterStringParts.push(`[${inputCounter}:v]loop=loop=-1:size=1:start=0,format=rgba,${fadeIn},${fadeOut}[txt${i}]`);
                 filterStringParts.push(`${inputLabel}[txt${i}]overlay=(W-w)/2:(H-h)/2:enable='between(t,${seg.start},${seg.end})'[${nextLabel}]`);
                 
                 lastLabel = nextLabel;
