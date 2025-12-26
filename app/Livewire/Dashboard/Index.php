@@ -22,7 +22,7 @@ class Index extends Component
     public $start_ayah = 1;
     public $end_ayah = 1;
     public $search = '';
-    public $aspect_ratio = '16:9'; // Default ratio
+    public $aspect_ratio = '9:16'; // Default ratio
     public $font_id;
     public $ambient_id;
     public $show_translation = false;
@@ -82,14 +82,6 @@ class Index extends Component
             'end_ayah' => 'required|integer|min:' . $this->start_ayah . '|max:' . $surah->verses_count,
         ]);
 
-        // Estimation: approx 15s per verse (average for safety)
-        $verseCount = ($this->end_ayah - $this->start_ayah + 1);
-        $estimatedSeconds = $verseCount * 18; // Slightly higher buffer
-
-        if ($estimatedSeconds > 90) { // Safety margin: allowing up to 90s est. but user warned at 60s
-            $this->addError('end_ayah', 'عدد الآيات كبير جداً. يرجى اختيار مدى أقل (أقل من دقيقة واحدة).');
-            return;
-        }
 
         $video = Video::create([
             'user_id' => auth()->id(),

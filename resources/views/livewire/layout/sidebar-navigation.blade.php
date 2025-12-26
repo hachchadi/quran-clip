@@ -1,4 +1,4 @@
-<div class="flex flex-col h-[calc(100vh-2rem)] m-4 w-72 glass rounded-[2.5rem] border-brand-500/10 shadow-2xl transition-all duration-500">
+<div class="hidden lg:flex flex-col h-[calc(100vh-2rem)] m-4 w-72 glass rounded-[2.5rem] border-brand-500/10 shadow-2xl transition-all duration-500">
     <!-- Brand Logo -->
     <div class="flex items-center justify-center h-24 px-6 border-b border-brand-500/5">
         <a href="{{ route('dashboard') }}" class="group flex items-center gap-3 transition-transform hover:scale-105" wire:navigate>

@@ -149,24 +149,6 @@ class="space-y-10 py-8 animate-fade-in">
                                     </select>
                                 </div>
                             </div>
-                            <div class="mt-4 p-3 rounded-xl border flex flex-col gap-2 transition-all" 
-                                 x-data="{ 
-                                    get count() { return ({{ $end_ayah }} - {{ $start_ayah }} + 1) },
-                                    get seconds() { return this.count * 15 },
-                                    get isTooLong() { return this.seconds > 60 }
-                                 }"
-                                 :class="isTooLong ? 'bg-red-50 dark:bg-red-900/20 border-red-100 dark:border-red-900/30' : (seconds > 30 ? 'bg-orange-50 dark:bg-orange-900/20 border-orange-100 dark:border-orange-900/30' : 'bg-brand-50 dark:bg-brand-900/20 border-brand-100 dark:border-brand-900/30')">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold" :class="isTooLong ? 'text-red-700 dark:text-red-300' : (seconds > 30 ? 'text-orange-700 dark:text-orange-300' : 'text-brand-700 dark:text-brand-300')">المدة المتوقعة:</span>
-                                    <span class="text-xs font-mono font-bold" :class="isTooLong ? 'text-red-600 dark:text-red-400' : (seconds > 30 ? 'text-orange-600 dark:text-orange-400' : 'text-brand-600 dark:text-brand-400')" x-text="seconds + ' ثانية تقريباً'"></span>
-                                </div>
-                                <template x-if="isTooLong">
-                                    <p class="text-[10px] text-red-600 dark:text-red-400 font-bold leading-tight">⚠️ المدة تتجاوز دقيقة واحدة. يرجى تقليل عدد الآيات لضمان أفضل جودة وسرعة تنفيذ.</p>
-                                </template>
-                                <template x-if="!isTooLong && seconds > 30">
-                                    <p class="text-[10px] text-orange-600 dark:text-orange-400 font-bold leading-tight">💡 ننصح بمدة 20-30 ثانية لتناسب منصات التواصل الاجتماعي.</p>
-                                </template>
-                            </div>
                             <x-input-error :messages="$errors->get('start_ayah')" />
                             <x-input-error :messages="$errors->get('end_ayah')" />
                         </div>

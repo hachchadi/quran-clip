@@ -32,8 +32,8 @@
             </div>
 
             <!-- Main content -->
-            <div class="flex-1 flex flex-col min-h-screen">
-                <header class="sticky top-0 z-40 flex items-center justify-between h-20 px-8 glass border-b-0 m-4 rounded-2xl">
+            <div class="flex-1 flex flex-col min-h-screen pb-20 lg:pb-0">
+                <header class="sticky top-0 z-40 flex items-center justify-between h-16 lg:h-20 px-4 lg:px-8 glass border-b-0 m-2 lg:m-4 rounded-xl lg:rounded-2xl">
                     <div class="flex items-center gap-4">
                         @if (isset($header))
                             <div class="text-xl font-bold font-quran text-slate-900 dark:text-white">
@@ -55,11 +55,35 @@
                     </div>
                 </header>
 
-                <main class="flex-1 px-8 pb-12">
+                <main class="flex-1 px-4 lg:px-8 pb-12">
                     <div class="max-w-7xl mx-auto">
                         {{ $slot }}
                     </div>
                 </main>
+
+                <!-- Mobile Bottom Navigation -->
+                <div class="lg:hidden fixed bottom-4 left-4 right-4 z-50">
+                    <nav class="glass rounded-2xl border-brand-500/10 shadow-2xl px-6 py-3 flex items-center justify-between">
+                        <a href="{{ route('dashboard') }}" wire:navigate class="flex flex-col items-center gap-1 {{ request()->routeIs('dashboard') ? 'text-brand-600' : 'text-slate-400' }}">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                            </svg>
+                            <span class="text-[10px] font-bold">الرئيسية</span>
+                        </a>
+                        <a href="{{ route('library') }}" wire:navigate class="flex flex-col items-center gap-1 {{ request()->routeIs('library') ? 'text-brand-600' : 'text-slate-400' }}">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                            </svg>
+                            <span class="text-[10px] font-bold">المكتبة</span>
+                        </a>
+                        <a href="{{ route('profile') }}" wire:navigate class="flex flex-col items-center gap-1 {{ request()->routeIs('profile') ? 'text-brand-600' : 'text-slate-400' }}">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                            </svg>
+                            <span class="text-[10px] font-bold">حسابي</span>
+                        </a>
+                    </nav>
+                </div>
             </div>
         </div>
     </div>
