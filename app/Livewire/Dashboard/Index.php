@@ -198,12 +198,14 @@ class Index extends Component
         $this->dispatch('start-preview', [
             'backgroundUrl' => str_starts_with($background->video_path, 'http') 
                 ? $background->video_path 
-                : \Illuminate\Support\Facades\Storage::url($background->video_path),
+                : url($background->video_path),
             'verseText' => $verseText,
             'aspectRatio' => $this->aspect_ratio,
             'fontName' => $font->font_handle,
             'fontUrl' => $font->url
         ]);
+
+        $this->dispatch('status-update', ['type' => 'success', 'message' => 'تم عرض المعاينة بنجاح']);
     }
     
     public function deleteVideo(Video $video)

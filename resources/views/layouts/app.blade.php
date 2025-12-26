@@ -89,6 +89,81 @@
     </div>
 
     @stack('scripts')
+
+    <!-- Global Notification System (Toasts) -->
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.store('notifications', {
+                list: [],
+                add(type, message) {
+                    const id = Date.now();
+                    this.list.push({ id, type, message });
+                    setTimeout(() => this.remove(id), 5000);
+                },
+                remove(id) {
+                    this.list = this.list.filter(n => n.id !== id);
+                }
+            });
+        });
+
+        window.addEventListener('status-update', e => {
+            console.log('Status update received:', e.detail);
+            let detail = e.detail;
+            if (Array.isArray(detail)) detail = detail[0];
+            if (detail && detail.message) {
+                Alpine.store('notifications').add(detail.type || 'info', detail.message);
+            }
+        });
+    </script>
+
+    <div 
+        x-data 
+        class="fixed top-8 left-1/2 -translate-x-1/2 z-[9999] w-full max-w-sm flex flex-col gap-3 px-4 pointer-events-none"
+    >
+        <template x-for="n in $store.notifications.list" :key="n.id">
+            <div 
+                x-transition:enter="transition ease-out duration-500"
+                x-transition:enter-start="opacity-0 -translate-y-10 scale-90"
+                x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                x-transition:leave="transition ease-in duration-300"
+                x-transition:leave-start="opacity-100 scale-100"
+                x-transition:leave-end="opacity-0 scale-95"
+                class="glass p-4 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] border flex items-center gap-4 pointer-events-auto"
+                :class="{
+                    'border-emerald-500/30 bg-emerald-50/95 dark:bg-emerald-950/60': n.type === 'success',
+                    'border-red-500/30 bg-red-50/95 dark:bg-red-950/60': n.type === 'error',
+                    'border-brand-500/30 bg-brand-50/95 dark:bg-brand-950/60': n.type === 'info'
+                }"
+            >
+                <div 
+                    class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm"
+                    :class="{
+                        'bg-emerald-500 text-white': n.type === 'success',
+                        'bg-red-500 text-white': n.type === 'error',
+                        'bg-brand-600 text-white': n.type === 'info'
+                    }"
+                >
+                    <template x-if="n.type === 'success'">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </template>
+                    <template x-if="n.type === 'error'">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </template>
+                    <template x-if="n.type === 'info'">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </template>
+                </div>
+                
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-slate-800 dark:text-slate-100 leading-tight" x-text="n.message"></p>
+                </div>
+
+                <button @click="$store.notifications.remove(n.id)" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </template>
+    </div>
 </body>
 </html>
 
