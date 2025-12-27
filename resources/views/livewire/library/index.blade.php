@@ -24,9 +24,11 @@
                 const ratio = videoElement.videoWidth / videoElement.videoHeight;
                 const modal = this.$refs.modalContainer;
                 if (ratio < 1) {
-                    modal.style.maxWidth = `min(90vw, calc(88vh * ${ratio}))`;
+                    modal.style.width = `calc(88vh * ${ratio})`;
+                    modal.style.maxWidth = '95vw';
                 } else {
-                    modal.style.maxWidth = 'min(95vw, 1100px)';
+                    modal.style.width = 'min(95vw, 1100px)';
+                    modal.style.maxWidth = '';
                 }
                 this.player.play();
             };
@@ -157,14 +159,14 @@
          x-transition:leave-end="opacity-0 scale-95"
          x-cloak
          style="margin-top: 0;">
-        <div class="relative w-fit h-fit max-w-[95vw] max-h-[90vh] bg-black rounded-2xl lg:rounded-[3rem] shadow-[0_0_100px_rgba(0,0,0,0.5)] border border-white/10 overflow-hidden" @click.away="closePlayer()">
+        <div x-ref="modalContainer" class="relative w-auto h-auto bg-black rounded-2xl lg:rounded-[3rem] shadow-[0_0_100px_rgba(0,0,0,0.5)] border border-white/10 overflow-hidden video-modal-player" @click.away="closePlayer()">
             <!-- Close Button -->
             <button @click="closePlayer()" class="absolute top-4 right-4 z-[120] w-10 h-10 lg:w-12 lg:h-12 bg-black/40 hover:bg-white/20 text-white rounded-full flex items-center justify-center transition-all backdrop-blur-md border border-white/10 group">
                 <svg class="w-5 h-5 lg:w-6 lg:h-6 group-hover:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
 
-            <div class="flex items-center justify-center bg-black overflow-hidden">
-                <video x-ref="videoPlayer" playsinline controls class="max-h-[90vh] w-auto h-auto max-w-full block mx-auto shadow-2xl"></video>
+            <div class="bg-black">
+                <video x-ref="videoPlayer" playsinline controls class="w-full h-auto block mx-auto shadow-2xl"></video>
             </div>
         </div>
     </div>

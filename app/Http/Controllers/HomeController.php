@@ -8,6 +8,12 @@ class HomeController extends Controller
 {
     public function index()
     {
-        return view('welcome');
+        $featuredVideos = \App\Models\Video::where('status', \App\Enums\VideoStatus::COMPLETED)
+            ->with(['surah', 'background'])
+            ->inRandomOrder()
+            ->limit(3)
+            ->get();
+
+        return view('welcome', compact('featuredVideos'));
     }
 }

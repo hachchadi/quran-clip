@@ -19,6 +19,23 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         [x-cloak] { display: none !important; }
+        .video-modal-player .plyr {
+            height: 100%;
+            max-height: 88vh;
+            background: transparent !important;
+        }
+        .video-modal-player .plyr__video-wrapper {
+            height: 100% !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent !important;
+        }
+        .video-modal-player video {
+            max-height: 88vh;
+            width: auto !important;
+            margin: 0 auto;
+        }
     </style>
 </head>
 <body
