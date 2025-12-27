@@ -40,7 +40,7 @@ To get started with development:
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/your-username/quran-clip.git
+   git clone https://github.com/hachchadi/quran-clip.git
    cd quran-clip
    ```
 
