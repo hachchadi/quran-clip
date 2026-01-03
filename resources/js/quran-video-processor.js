@@ -154,7 +154,15 @@ class QuranVideoProcessor {
                 currentBgLabel = 'bg_prepared';
             }
 
-            filterStringParts.push(`[${currentBgLabel}]drawbox=y=0:color=black@0.4:width=iw:height=ih:t=fill[bg_darkened]`);
+            // filterStringParts.push(`[${currentBgLabel}]drawbox=y=0:color=black@0.4:width=iw:height=ih:t=fill[bg_darkened]`);
+            filterStringParts.push(`
+                [${currentBgLabel}]split[base][mask];
+                [mask]geq=lum='p(X,Y)':cb='128':cr='128',
+                format=rgba,
+                colorchannelmixer=aa=0.4,
+                geq=lum='if(between(Y,H*0.2,H*0.8),lum(X,Y),lum(X,Y)*0.6)'[alpha];
+                [base][alpha]alphamerge,format=yuva420p[bg_darkened]`
+            );
             currentBgLabel = 'bg_darkened';
             
             for (let i = 0; i < segmentTimes.length; i++) {
@@ -242,7 +250,7 @@ class QuranVideoProcessor {
 
              args.push('-map', hasAmbient ? `[${finalAudioLabel}]` : '1:a'); 
              args.push('-t', totalDuration.toFixed(2));
-             args.push('-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '24'); 
+             args.push('-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '20'); 
              args.push('-c:a', 'aac', '-b:a', '192k');
              args.push('output.mp4');
 
